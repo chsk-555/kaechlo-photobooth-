@@ -53,19 +53,13 @@ button:disabled { opacity: .4; }
   color: #6494b0;
 }
 
-.small {
-  font-size: 12px;
-  color: #829eaf;
-}
-
-/* CAMERA AND SNAP BUTTON */
+/* CAMERA */
 
 .camera-stage {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  width: 100%;
   max-width: 400px;
   margin: 12px auto;
 }
@@ -73,18 +67,17 @@ button:disabled { opacity: .4; }
 .camera-wrap {
   flex: 1;
   min-width: 0;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 12px;
   background: #222;
-  aspect-ratio: 4 / 3;
 }
 
 video {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
-  aspect-ratio: 4 / 3;
   transform: scaleX(-1);
 }
 
@@ -92,12 +85,10 @@ video {
   width: 85px;
   min-width: 85px;
   height: 65px;
+  padding: 5px;
   margin: 0;
-  padding: 8px 4px;
   border-radius: 14px;
-  font-size: 14px;
   font-weight: bold;
-  background: #78aeca;
 }
 
 #countdown {
@@ -105,7 +96,7 @@ video {
   margin: 12px;
 }
 
-/* FRAME CHOICES */
+/* FRAME SELECTOR */
 
 .frame-grid {
   display: grid;
@@ -121,7 +112,6 @@ video {
   border-radius: 12px;
   padding: 9px 5px;
   font-family: Georgia, serif;
-  cursor: pointer;
 }
 
 .frame-choice.active {
@@ -143,14 +133,61 @@ video {
 /* PHOTO STRIP */
 
 #strip {
-  width: 270px;
+  --paper: #f9fdff;
+  --accent: #b9e5f7;
+  --dots: #9dd8f0;
+
+  width: 310px;
   max-width: 100%;
-  margin: 15px auto;
-  padding: 16px;
+  margin: 20px auto;
+  padding: 24px 12px 12px;
   position: relative;
   overflow: hidden;
-  border: 5px solid white;
-  box-shadow: 0 3px 15px #0002;
+  background: var(--paper);
+  border: 5px solid var(--accent);
+  box-shadow: 0 5px 20px #0002;
+}
+
+#strip.icy {
+  --paper: #ffffff;
+  --accent: #b9e5f7;
+  --dots: #9dd8f0;
+}
+
+#strip.classic {
+  --paper: #fff8ed;
+  --accent: #bd454b;
+  --dots: #d9a66a;
+}
+
+#strip.coquette {
+  --paper: #fff1f5;
+  --accent: #e8b1c3;
+  --dots: #e7b5ca;
+}
+
+#strip.lavender {
+  --paper: #f5f0ff;
+  --accent: #c8b8eb;
+  --dots: #c4aeea;
+}
+
+#strip.cherry {
+  --paper: #fff4ef;
+  --accent: #d84c58;
+  --dots: #e9a0a1;
+}
+
+#strip.vintage {
+  --paper: #f6eddd;
+  --accent: #c5a77e;
+  --dots: #d4bd97;
+}
+
+#strip.midnight {
+  --paper: #1c2b48;
+  --accent: #aebfdd;
+  --dots: #829dc7;
 }
 
 #photos {
@@ -158,35 +195,36 @@ video {
   z-index: 2;
 }
 
-/*
-Every individual photo space is 4:3.
-This matches the camera and captured image.
-*/
+/* TWO PHOTOS PER ROW */
 
 .photo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  margin: 6px 0;
+  gap: 5px;
+  margin: 0 0 10px;
 }
 
-.photo div {
+.photo-cell {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: #e5f3fa;
   display: grid;
   place-items: center;
-  background: #e9f4fa;
-  font-size: 22px;
+  border: 1px solid #ffffff;
 }
 
-.photo img {
+.photo-cell img {
+  display: block;
   width: 100%;
   height: 100%;
-  aspect-ratio: 4 / 3;
   object-fit: cover;
-  display: block;
-  border: 2px solid white;
+  object-position: center;
+}
+
+.midnight .photo-cell {
+  background: #30405e;
+  color: white;
 }
 
 /* DECORATIONS */
@@ -195,115 +233,36 @@ This matches the camera and captured image.
   position: absolute;
   z-index: 3;
   pointer-events: none;
-  font-size: 23px;
+  font-size: 22px;
 }
 
-.d1 { top: 1px; left: 1px; }
-.d2 { top: 1px; right: 1px; }
-.d3 { bottom: 1px; left: 1px; }
-.d4 { bottom: 1px; right: 1px; }
+.d1 { top: 2px; left: 3px; }
+.d2 { top: 2px; right: 3px; }
+.d3 { bottom: 43px; left: 3px; }
+.d4 { bottom: 43px; right: 3px; }
 
-/* FRAME 1: ICY CHRISTMAS */
-
-.icy {
-  background-color: #fff;
-  border-color: #c7e9fa !important;
-  background-image:
-    radial-gradient(#a9dcf5 1.5px, transparent 2px);
-  background-size: 25px 25px;
+#date {
+  position: relative;
+  z-index: 4;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: 11px;
+  margin: 18px 0 3px;
+  color: #537c91;
+  letter-spacing: .4px;
 }
 
-.icy .photo div { background: #e5f5ff; }
+.midnight #date { color: white; }
 
-/* FRAME 2: CLASSIC CHRISTMAS */
-
-.classic {
-  background-color: #fff8eb;
-  border-color: #bd454b !important;
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 15px,
-      #e5d6bd 15px,
-      #e5d6bd 17px
-    );
+.small {
+  font-size: 12px;
+  color: #829eaf;
 }
 
-.classic .photo div { background: #e5efdf; }
-
-/* FRAME 3: PINK COQUETTE */
-
-.coquette {
-  background-color: #fff1f5;
-  border-color: #e8b1c3 !important;
-  background-image:
-    radial-gradient(#f2ceda 1.5px, transparent 2px);
-  background-size: 20px 20px;
-}
-
-.coquette .photo div { background: #f8dfe8; }
-
-/* FRAME 4: LAVENDER */
-
-.lavender {
-  background-color: #f5f0ff;
-  border-color: #c8b8eb !important;
-  background-image:
-    radial-gradient(#d9c9f4 1.5px, transparent 2px);
-  background-size: 23px 23px;
-}
-
-.lavender .photo div { background: #e8def9; }
-
-/* FRAME 5: CHERRY */
-
-.cherry {
-  background-color: #fff4ef;
-  border-color: #d84c58 !important;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      #fff4ef,
-      #fff4ef 12px,
-      #f7dfe0 12px,
-      #f7dfe0 24px
-    );
-}
-
-.cherry .photo div { background: #f8e2db; }
-
-/* FRAME 6: VINTAGE */
-
-.vintage {
-  background-color: #f6eddd;
-  border-color: #c5a77e !important;
-  background-image:
-    radial-gradient(#ddc9a8 1px, transparent 2px);
-  background-size: 17px 17px;
-}
-
-.vintage .photo div { background: #e9dfcb; }
-
-/* FRAME 7: MIDNIGHT */
-
-.midnight {
-  background-color: #1c2b48;
-  border-color: #aebfdd !important;
-  background-image:
-    radial-gradient(#8fa7d0 1.5px, transparent 2px);
-  background-size: 22px 22px;
-}
-
-.midnight .photo div {
-  background: #30405e;
-  color: white;
-}
-
-@media(max-width: 360px) {
+@media(max-width:360px) {
   body { padding: 8px; }
   .panel { padding: 12px; }
-  #strip { width: 250px; }
+  #strip { width: 290px; }
   #snap { width: 76px; min-width: 76px; }
 }
 </style>
@@ -314,7 +273,7 @@ This matches the camera and captured image.
 <h1>🎀 Our Little Photobooth 🎀</h1>
 <p>A little photobooth date, even from miles away.</p>
 
-<!-- 1. CONNECTION -->
+<!-- CONNECTION -->
 
 <div class="panel">
   <h3>1. Connect with your bestie 💌</h3>
@@ -323,20 +282,20 @@ This matches the camera and captured image.
 
   <p id="roomCode"></p>
 
-  <input id="joinCode" placeholder="Enter your bestie's room code">
+  <input id="joinCode"
+    placeholder="Enter your bestie's room code">
 
   <button onclick="joinRoom()">Join room</button>
 
   <p id="status">Waiting for connection...</p>
 </div>
 
-<!-- 2. CAMERA AND SNAP -->
+<!-- CAMERA -->
 
 <div class="panel">
   <h3>2. Your live camera 📸</h3>
 
   <div class="camera-stage">
-
     <div class="camera-wrap">
       <video id="camera" autoplay playsinline muted></video>
     </div>
@@ -344,23 +303,20 @@ This matches the camera and captured image.
     <button id="snap" onclick="takePhoto()" disabled>
       📸 SNAP!
     </button>
-
   </div>
 
   <button onclick="startCamera()">Turn on camera</button>
 
   <p class="small">
-    Camera preview and finished photo boxes use matching 4:3 proportions.
+    Your camera and saved photos use matching proportions.
   </p>
-
 </div>
 
-<!-- 3. FRAME SELECTOR -->
+<!-- FRAMES -->
 
 <div class="panel">
-  <h3>3. Choose your photo frame ✨</h3>
-
-  <p>Tap a frame to preview it!</p>
+  <h3>3. Choose your frame ✨</h3>
+  <p>Tap to preview your favourite!</p>
 
   <div class="frame-grid">
 
@@ -409,20 +365,16 @@ This matches the camera and captured image.
   </div>
 </div>
 
-<!-- 4. NAMES -->
+<!-- NAMES -->
 
 <div class="panel">
   <h3>4. Personalise your strip 💗</h3>
 
   <input id="myName" placeholder="Your name">
   <input id="friendName" placeholder="Bestie's name">
-
-  <p class="small">
-    Names are optional and won't be printed on the strip.
-  </p>
 </div>
 
-<!-- 5. COUNTDOWN AND PROGRESS -->
+<!-- COUNTDOWN -->
 
 <div class="panel">
   <h3>5. Take your pictures! 📸</h3>
@@ -435,7 +387,7 @@ This matches the camera and captured image.
   <p id="friendProgress">Friend: 0 / 4 photos received</p>
 </div>
 
-<!-- 6. PHOTO STRIP -->
+<!-- FINISHED STRIP -->
 
 <div class="panel">
   <h3>6. Your finished photo strip ✨</h3>
@@ -445,11 +397,13 @@ This matches the camera and captured image.
   <div id="strip" class="icy">
 
     <div class="decoration d1">❄️</div>
-    <div class="decoration d2">🎄</div>
+    <div class="decoration d2">🎀</div>
     <div class="decoration d3">✨</div>
     <div class="decoration d4">❄️</div>
 
     <div id="photos"></div>
+
+    <div id="date"></div>
 
   </div>
 
@@ -474,7 +428,7 @@ let connected = false;
 
 let selectedFrame = "icy";
 
-const frameDecorations = {
+const decorations = {
   icy: ["❄️","🎄","✨","❄️"],
   classic: ["🎄","🔔","🎁","🍬"],
   coquette: ["🎀","♡","🎀","♡"],
@@ -484,7 +438,22 @@ const frameDecorations = {
   midnight: ["⭐","🌙","✧","⭐"]
 };
 
-// FRAME SELECTION
+/* DATE */
+
+function getDate() {
+  const now = new Date();
+
+  const date = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Australia/Brisbane",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(now);
+
+  return date.replaceAll("-", ".") + "/Brisbane";
+}
+
+/* FRAME SELECTION */
 
 function selectFrame(frame,button) {
 
@@ -492,24 +461,20 @@ function selectFrame(frame,button) {
 
   document.getElementById("strip").className = frame;
 
-  const decorations = frameDecorations[frame];
-
   document.querySelectorAll(".decoration")
     .forEach((element,index) => {
-      element.innerText = decorations[index];
+      element.innerText = decorations[frame][index];
     });
 
   document.querySelectorAll(".frame-choice")
-    .forEach(element => {
-      element.classList.remove("active");
-    });
+    .forEach(element => element.classList.remove("active"));
 
   button.classList.add("active");
 
   renderStrip();
 }
 
-// CAMERA
+/* CAMERA */
 
 async function startCamera() {
 
@@ -527,26 +492,94 @@ async function startCamera() {
     stream = await navigator.mediaDevices.getUserMedia({
       video: {
         facingMode: "user",
-        width: { ideal: 640 },
-        height: { ideal: 480 },
-        aspectRatio: { ideal: 4/3 }
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
       },
       audio: false
     });
 
-    document.getElementById("camera").srcObject = stream;
+    const video = document.getElementById("camera");
+
+    video.srcObject = stream;
+
+    await video.play();
 
     document.getElementById("snap").disabled =
       !connected || slot >= 4;
 
   } catch(error) {
 
+    console.error(error);
     alert("Please allow camera access and use HTTPS.");
 
   }
 }
 
-// CREATE ROOM
+/*
+IMPORTANT PHOTO FIX:
+
+Crop the original video to 4:3 before saving.
+This uses the same centre crop as object-fit:cover
+in the live camera preview.
+
+This prevents stretching and squashing.
+*/
+
+function captureCameraImage(video) {
+
+  const canvas = document.createElement("canvas");
+
+  const width = 640;
+  const height = 480;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  const ctx = canvas.getContext("2d");
+
+  const sourceWidth = video.videoWidth;
+  const sourceHeight = video.videoHeight;
+
+  const targetRatio = width / height;
+  const sourceRatio = sourceWidth / sourceHeight;
+
+  let sx = 0;
+  let sy = 0;
+  let sw = sourceWidth;
+  let sh = sourceHeight;
+
+  // Match CSS object-fit: cover.
+
+  if (sourceRatio > targetRatio) {
+
+    sw = sourceHeight * targetRatio;
+    sx = (sourceWidth - sw) / 2;
+
+  } else {
+
+    sh = sourceWidth / targetRatio;
+    sy = (sourceHeight - sh) / 2;
+
+  }
+
+  // Mirror the selfie, just like the preview.
+
+  ctx.save();
+  ctx.translate(width,0);
+  ctx.scale(-1,1);
+
+  ctx.drawImage(
+    video,
+    sx,sy,sw,sh,
+    0,0,width,height
+  );
+
+  ctx.restore();
+
+  return canvas.toDataURL("image/jpeg",0.85);
+}
+
+/* CREATE ROOM */
 
 function createRoom() {
 
@@ -584,7 +617,7 @@ function createRoom() {
   handleErrors();
 }
 
-// JOIN ROOM
+/* JOIN ROOM */
 
 function joinRoom() {
 
@@ -608,7 +641,7 @@ function joinRoom() {
   peer.on("open",() => {
 
     connection = peer.connect(code,{
-      reliable:true
+      reliable: true
     });
 
     setupConnection();
@@ -618,7 +651,7 @@ function joinRoom() {
   handleErrors();
 }
 
-// CONNECTION
+/* ERRORS */
 
 function handleErrors() {
 
@@ -632,6 +665,8 @@ function handleErrors() {
   });
 
 }
+
+/* CONNECTION */
 
 function setupConnection() {
 
@@ -690,7 +725,7 @@ function setupConnection() {
 
 }
 
-// TAKE PHOTO
+/* TAKE PHOTO */
 
 async function takePhoto() {
 
@@ -725,39 +760,22 @@ async function takePhoto() {
 
     const video = document.getElementById("camera");
 
-    if (!video.videoWidth) {
+    if (!video.videoWidth || !video.videoHeight) {
       throw new Error("Camera is not ready.");
     }
 
-    /*
-      Capture in 4:3.
-      This matches the camera preview and
-      the individual photo boxes in the strip.
-    */
+    // Correctly cropped photo.
 
-    const canvas = document.createElement("canvas");
-
-    canvas.width = 640;
-    canvas.height = 480;
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.translate(640,0);
-    ctx.scale(-1,1);
-
-    // Draw the full camera image without stretching.
-    ctx.drawImage(video,0,0,640,480);
-
-    const image = canvas.toDataURL("image/jpeg",0.70);
+    const image = captureCameraImage(video);
 
     const index = slot;
 
     localPhotos[index] = image;
 
     connection.send({
-      type:"photo",
-      index:index,
-      image:image
+      type: "photo",
+      index: index,
+      image: image
     });
 
     slot++;
@@ -782,7 +800,7 @@ async function takePhoto() {
 
 }
 
-// PROGRESS
+/* PROGRESS */
 
 function updateProgress() {
 
@@ -796,7 +814,7 @@ function updateProgress() {
 
 }
 
-// RENDER PHOTO STRIP
+/* PHOTO STRIP */
 
 function renderStrip() {
 
@@ -806,11 +824,8 @@ function renderStrip() {
 
   for (let i=0;i<4;i++) {
 
-    const box = document.createElement("div");
-    box.className = "photo";
-
-    const left = document.createElement("div");
-    const right = document.createElement("div");
+    const row = document.createElement("div");
+    row.className = "photo";
 
     const first = role === "host"
       ? localPhotos[i]
@@ -820,36 +835,39 @@ function renderStrip() {
       ? remotePhotos[i]
       : localPhotos[i];
 
-    [first,second].forEach((src,j) => {
+    [first,second].forEach(src => {
 
-      const element = j === 0 ? left : right;
+      const cell = document.createElement("div");
+      cell.className = "photo-cell";
 
       if (src) {
 
         const img = document.createElement("img");
 
         img.src = src;
-        img.alt = "Photobooth photo";
+        img.alt = "Photobooth picture";
 
-        element.appendChild(img);
+        cell.appendChild(img);
 
       } else {
 
-        element.innerText = "♡";
+        cell.innerText = "♡";
 
       }
 
+      row.appendChild(cell);
+
     });
 
-    box.append(left,right);
-
-    photos.appendChild(box);
+    photos.appendChild(row);
 
   }
 
+  document.getElementById("date").innerText = getDate();
+
 }
 
-// DOWNLOAD
+/* DOWNLOAD */
 
 function loadImage(src) {
 
@@ -868,15 +886,18 @@ function loadImage(src) {
 
 async function downloadStrip() {
 
-  if (!localPhotos.some(Boolean)) {
+  if (!localPhotos.some(Boolean) &&
+      !remotePhotos.some(Boolean)) {
+
     alert("Take some pictures first!");
     return;
+
   }
 
   const canvas = document.createElement("canvas");
 
-  canvas.width = 720;
-  canvas.height = 1200;
+  canvas.width = 900;
+  canvas.height = 1600;
 
   const ctx = canvas.getContext("2d");
 
@@ -884,83 +905,104 @@ async function downloadStrip() {
 
     icy: {
       bg:"#ffffff",
-      border:"#c7e9fa",
-      decorations:["❄️","🎄","✨","❄️"]
+      border:"#b9e5f7",
+      dot:"#9dd8f0"
     },
 
     classic: {
-      bg:"#fff8eb",
+      bg:"#fff8ed",
       border:"#bd454b",
-      decorations:["🎄","🔔","🎁","🍬"]
+      dot:"#d9a66a"
     },
 
     coquette: {
       bg:"#fff1f5",
       border:"#e8b1c3",
-      decorations:["🎀","♡","🎀","♡"]
+      dot:"#e7b5ca"
     },
 
     lavender: {
       bg:"#f5f0ff",
       border:"#c8b8eb",
-      decorations:["✧","🌙","⭐","✧"]
+      dot:"#c4aeea"
     },
 
     cherry: {
       bg:"#fff4ef",
       border:"#d84c58",
-      decorations:["🍒","♡","🍒","♡"]
+      dot:"#e9a0a1"
     },
 
     vintage: {
       bg:"#f6eddd",
       border:"#c5a77e",
-      decorations:["🌼","✿","🌷","🌼"]
+      dot:"#d4bd97"
     },
 
     midnight: {
       bg:"#1c2b48",
       border:"#aebfdd",
-      decorations:["⭐","🌙","✧","⭐"]
+      dot:"#829dc7"
     }
 
   };
 
   const theme = themes[selectedFrame];
 
-  ctx.fillStyle = theme.bg;
-  ctx.fillRect(0,0,720,1200);
+  // Background
 
-  // Border
+  ctx.fillStyle = theme.bg;
+  ctx.fillRect(0,0,900,1600);
+
+  // Outer border
 
   ctx.strokeStyle = theme.border;
-  ctx.lineWidth = 22;
-  ctx.strokeRect(12,12,696,1176);
+  ctx.lineWidth = 20;
+  ctx.strokeRect(12,12,876,1576);
 
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 5;
-  ctx.strokeRect(28,28,664,1144);
+  // Dotted decoration
 
-  // Decorations
+  ctx.fillStyle = theme.dot;
 
-  ctx.font = "45px serif";
+  for (let x=55;x<870;x+=75) {
+
+    ctx.beginPath();
+    ctx.arc(x,45,5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x,1530,5,0,Math.PI*2);
+    ctx.fill();
+
+  }
+
+  // Cute corner decorations
+
+  const stickers = decorations[selectedFrame];
+
+  ctx.font = "55px serif";
 
   ctx.textAlign = "left";
-  ctx.fillText(theme.decorations[0],35,75);
+  ctx.fillText(stickers[0],35,105);
 
   ctx.textAlign = "right";
-  ctx.fillText(theme.decorations[1],685,75);
+  ctx.fillText(stickers[1],865,105);
 
   ctx.textAlign = "left";
-  ctx.fillText(theme.decorations[2],35,1170);
+  ctx.fillText(stickers[2],35,1510);
 
   ctx.textAlign = "right";
-  ctx.fillText(theme.decorations[3],685,1170);
+  ctx.fillText(stickers[3],865,1510);
 
-  // Four rows of 4:3 photos
+  // Two photos per row, four rows.
 
-  const photoWidth = 302;
-  const photoHeight = 226.5;
+  const photoWidth = 380;
+  const photoHeight = 285;
+
+  const startX = 55;
+  const startY = 125;
+  const gapX = 30;
+  const gapY = 30;
 
   for (let i=0;i<4;i++) {
 
@@ -970,21 +1012,29 @@ async function downloadStrip() {
         ? [localPhotos[i],remotePhotos[i]][j]
         : [remotePhotos[i],localPhotos[i]][j];
 
-      const x = 40 + j*328;
-      const y = 95 + i*265;
+      const x = startX + j*(photoWidth+gapX);
+      const y = startY + i*(photoHeight+gapY);
 
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x,y,photoWidth,photoHeight);
+      ctx.fillRect(
+        x-5,y-5,
+        photoWidth+10,
+        photoHeight+10
+      );
 
       if (!src) {
 
-        ctx.fillStyle = selectedFrame === "midnight"
-          ? "#ffffff"
-          : "#9bb7c9";
+        ctx.fillStyle =
+          selectedFrame === "midnight" ? "#ffffff" : "#91b3c8";
 
-        ctx.font = "35px serif";
+        ctx.font = "50px serif";
         ctx.textAlign = "center";
-        ctx.fillText("♡",x+photoWidth/2,y+photoHeight/2+10);
+
+        ctx.fillText(
+          "♡",
+          x+photoWidth/2,
+          y+photoHeight/2+15
+        );
 
         continue;
 
@@ -994,22 +1044,34 @@ async function downloadStrip() {
 
       if (!img) continue;
 
-      /*
-        Both captured images and photo boxes are 4:3.
-        This keeps the full image without stretching.
-      */
+      // Images are already correctly cropped to 4:3.
 
       ctx.drawImage(
         img,
-        x+5,
-        y+5,
-        photoWidth-10,
-        photoHeight-10
+        x,y,
+        photoWidth,
+        photoHeight
       );
 
     }
 
   }
+
+  // DATE AT BOTTOM
+
+  ctx.fillStyle =
+    selectedFrame === "midnight" ? "#ffffff" : "#537c91";
+
+  ctx.font = "bold 25px Arial";
+  ctx.textAlign = "center";
+
+  ctx.fillText(
+    getDate(),
+    450,
+    1510
+  );
+
+  // Download
 
   const link = document.createElement("a");
 
@@ -1020,7 +1082,7 @@ async function downloadStrip() {
 
 }
 
-// INITIALISE
+/* INITIALISE */
 
 selectFrame(
   "icy",
