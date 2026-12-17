@@ -22,7 +22,7 @@ body {
 h1 { font-size: 29px; }
 p { font-size: 14px; }
 
-button, input, select {
+button, input {
   padding: 12px;
   border-radius: 10px;
   border: 1px solid #b9d7e8;
@@ -48,26 +48,61 @@ button:disabled { opacity: .4; }
   box-shadow: 0 3px 12px #6c9db018;
 }
 
-video {
-  width: 100%;
-  max-width: 350px;
-  border-radius: 12px;
-  background: #222;
-  transform: scaleX(-1);
-}
-
 #status {
   font-size: 13px;
   color: #6494b0;
 }
 
-#countdown {
-  font-size: 42px;
-}
-
 .small {
   font-size: 12px;
   color: #829eaf;
+}
+
+/* CAMERA AND SNAP BUTTON */
+
+.camera-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+  margin: 12px auto;
+}
+
+.camera-wrap {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #222;
+  aspect-ratio: 4 / 3;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+  transform: scaleX(-1);
+}
+
+#snap {
+  width: 85px;
+  min-width: 85px;
+  height: 65px;
+  margin: 0;
+  padding: 8px 4px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  background: #78aeca;
+}
+
+#countdown {
+  font-size: 38px;
+  margin: 12px;
 }
 
 /* FRAME CHOICES */
@@ -86,6 +121,7 @@ video {
   border-radius: 12px;
   padding: 9px 5px;
   font-family: Georgia, serif;
+  cursor: pointer;
 }
 
 .frame-choice.active {
@@ -102,21 +138,19 @@ video {
   margin-bottom: 6px;
 }
 
-.frame-choice span {
-  font-size: 12px;
-}
+.frame-choice span { font-size: 12px; }
 
 /* PHOTO STRIP */
 
 #strip {
   width: 270px;
+  max-width: 100%;
   margin: 15px auto;
   padding: 16px;
   position: relative;
   overflow: hidden;
   border: 5px solid white;
   box-shadow: 0 3px 15px #0002;
-  transition: background .2s;
 }
 
 #photos {
@@ -124,28 +158,38 @@ video {
   z-index: 2;
 }
 
+/*
+Every individual photo space is 4:3.
+This matches the camera and captured image.
+*/
+
 .photo {
-  height: 105px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   margin: 6px 0;
 }
 
+.photo div {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #e9f4fa;
+  font-size: 22px;
+}
+
 .photo img {
   width: 100%;
-  height: 105px;
+  height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  display: block;
   border: 2px solid white;
 }
 
-.photo div {
-  background: #e9f4fa;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  font-size: 22px;
-}
+/* DECORATIONS */
 
 .decoration {
   position: absolute;
@@ -256,8 +300,12 @@ video {
   color: white;
 }
 
-/* DECORATIONS */
-
+@media(max-width: 360px) {
+  body { padding: 8px; }
+  .panel { padding: 12px; }
+  #strip { width: 250px; }
+  #snap { width: 76px; min-width: 76px; }
+}
 </style>
 </head>
 
@@ -266,7 +314,7 @@ video {
 <h1>🎀 Our Little Photobooth 🎀</h1>
 <p>A little photobooth date, even from miles away.</p>
 
-<!-- CONNECTION -->
+<!-- 1. CONNECTION -->
 
 <div class="panel">
   <h3>1. Connect with your bestie 💌</h3>
@@ -282,19 +330,32 @@ video {
   <p id="status">Waiting for connection...</p>
 </div>
 
-<!-- CAMERA -->
+<!-- 2. CAMERA AND SNAP -->
 
 <div class="panel">
   <h3>2. Your live camera 📸</h3>
 
-  <video id="camera" autoplay playsinline muted></video>
+  <div class="camera-stage">
 
-  <br>
+    <div class="camera-wrap">
+      <video id="camera" autoplay playsinline muted></video>
+    </div>
+
+    <button id="snap" onclick="takePhoto()" disabled>
+      📸 SNAP!
+    </button>
+
+  </div>
 
   <button onclick="startCamera()">Turn on camera</button>
+
+  <p class="small">
+    Camera preview and finished photo boxes use matching 4:3 proportions.
+  </p>
+
 </div>
 
-<!-- FRAME SELECTOR -->
+<!-- 3. FRAME SELECTOR -->
 
 <div class="panel">
   <h3>3. Choose your photo frame ✨</h3>
@@ -348,7 +409,7 @@ video {
   </div>
 </div>
 
-<!-- NAMES -->
+<!-- 4. NAMES -->
 
 <div class="panel">
   <h3>4. Personalise your strip 💗</h3>
@@ -356,10 +417,12 @@ video {
   <input id="myName" placeholder="Your name">
   <input id="friendName" placeholder="Bestie's name">
 
-  <p class="small">Names are optional and aren't printed on the strip.</p>
+  <p class="small">
+    Names are optional and won't be printed on the strip.
+  </p>
 </div>
 
-<!-- SNAP -->
+<!-- 5. COUNTDOWN AND PROGRESS -->
 
 <div class="panel">
   <h3>5. Take your pictures! 📸</h3>
@@ -368,15 +431,11 @@ video {
 
   <h1 id="countdown">♡</h1>
 
-  <button id="snap" onclick="takePhoto()" disabled>
-    📸 SNAP!
-  </button>
-
   <p id="progress">0 / 4 photos taken</p>
   <p id="friendProgress">Friend: 0 / 4 photos received</p>
 </div>
 
-<!-- PREVIEW -->
+<!-- 6. PHOTO STRIP -->
 
 <div class="panel">
   <h3>6. Your finished photo strip ✨</h3>
@@ -394,7 +453,9 @@ video {
 
   </div>
 
-  <button onclick="downloadStrip()">Download our strip ↓</button>
+  <button onclick="downloadStrip()">
+    Download our strip ↓
+  </button>
 </div>
 
 <script>
@@ -464,7 +525,12 @@ async function startCamera() {
     }
 
     stream = await navigator.mediaDevices.getUserMedia({
-      video: {facingMode:"user"},
+      video: {
+        facingMode: "user",
+        width: { ideal: 640 },
+        height: { ideal: 480 },
+        aspectRatio: { ideal: 4/3 }
+      },
       audio: false
     });
 
@@ -474,7 +540,9 @@ async function startCamera() {
       !connected || slot >= 4;
 
   } catch(error) {
+
     alert("Please allow camera access and use HTTPS.");
+
   }
 }
 
@@ -661,6 +729,12 @@ async function takePhoto() {
       throw new Error("Camera is not ready.");
     }
 
+    /*
+      Capture in 4:3.
+      This matches the camera preview and
+      the individual photo boxes in the strip.
+    */
+
     const canvas = document.createElement("canvas");
 
     canvas.width = 640;
@@ -671,9 +745,10 @@ async function takePhoto() {
     ctx.translate(640,0);
     ctx.scale(-1,1);
 
+    // Draw the full camera image without stretching.
     ctx.drawImage(video,0,0,640,480);
 
-    const image = canvas.toDataURL("image/jpeg",0.65);
+    const image = canvas.toDataURL("image/jpeg",0.70);
 
     const index = slot;
 
@@ -721,7 +796,7 @@ function updateProgress() {
 
 }
 
-// RENDER STRIP
+// RENDER PHOTO STRIP
 
 function renderStrip() {
 
@@ -801,7 +876,7 @@ async function downloadStrip() {
   const canvas = document.createElement("canvas");
 
   canvas.width = 720;
-  canvas.height = 1600;
+  canvas.height = 1200;
 
   const ctx = canvas.getContext("2d");
 
@@ -854,15 +929,17 @@ async function downloadStrip() {
   const theme = themes[selectedFrame];
 
   ctx.fillStyle = theme.bg;
-  ctx.fillRect(0,0,720,1600);
+  ctx.fillRect(0,0,720,1200);
+
+  // Border
 
   ctx.strokeStyle = theme.border;
   ctx.lineWidth = 22;
-  ctx.strokeRect(12,12,696,1576);
+  ctx.strokeRect(12,12,696,1176);
 
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 5;
-  ctx.strokeRect(28,28,664,1544);
+  ctx.strokeRect(28,28,664,1144);
 
   // Decorations
 
@@ -875,12 +952,15 @@ async function downloadStrip() {
   ctx.fillText(theme.decorations[1],685,75);
 
   ctx.textAlign = "left";
-  ctx.fillText(theme.decorations[2],35,1560);
+  ctx.fillText(theme.decorations[2],35,1170);
 
   ctx.textAlign = "right";
-  ctx.fillText(theme.decorations[3],685,1560);
+  ctx.fillText(theme.decorations[3],685,1170);
 
-  // Photos
+  // Four rows of 4:3 photos
+
+  const photoWidth = 302;
+  const photoHeight = 226.5;
 
   for (let i=0;i<4;i++) {
 
@@ -891,17 +971,20 @@ async function downloadStrip() {
         : [remotePhotos[i],localPhotos[i]][j];
 
       const x = 40 + j*328;
-      const y = 100 + i*365;
+      const y = 95 + i*265;
 
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x,y,310,350);
+      ctx.fillRect(x,y,photoWidth,photoHeight);
 
       if (!src) {
 
-        ctx.fillStyle = "#9bb7c9";
+        ctx.fillStyle = selectedFrame === "midnight"
+          ? "#ffffff"
+          : "#9bb7c9";
+
         ctx.font = "35px serif";
         ctx.textAlign = "center";
-        ctx.fillText("♡",x+155,y+185);
+        ctx.fillText("♡",x+photoWidth/2,y+photoHeight/2+10);
 
         continue;
 
@@ -911,29 +994,18 @@ async function downloadStrip() {
 
       if (!img) continue;
 
-      const scale = Math.max(
-        290/img.width,
-        330/img.height
-      );
-
-      const width = img.width*scale;
-      const height = img.height*scale;
-
-      ctx.save();
-
-      ctx.beginPath();
-      ctx.rect(x+10,y+10,290,330);
-      ctx.clip();
+      /*
+        Both captured images and photo boxes are 4:3.
+        This keeps the full image without stretching.
+      */
 
       ctx.drawImage(
         img,
-        x+10+(290-width)/2,
-        y+10+(330-height)/2,
-        width,
-        height
+        x+5,
+        y+5,
+        photoWidth-10,
+        photoHeight-10
       );
-
-      ctx.restore();
 
     }
 
@@ -969,6 +1041,5 @@ window.addEventListener("beforeunload",() => {
 });
 
 </script>
-
 </body>
 </html>
